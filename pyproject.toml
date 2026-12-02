@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foreman"
+version = "0.1.0"
+description = "A multi-agent coding orchestrator that verifies every worker's \"done\" before accepting it."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29", "pytest>=8"]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27"]
+
+[project.scripts]
+foreman = "foreman.cli:main"
+
+[tool.setuptools]
+packages = ["foreman", "foreman.workers", "bench"]
+
+[tool.setuptools.package-data]
+foreman = ["web/*"]
+bench = ["reference/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
