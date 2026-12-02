@@ -2,6 +2,8 @@
 
     foreman demo [--preset mixed] [--tasks 12]          run the bench with scripted workers, print what happened
     foreman run --repo DIR --tasks FILE --worker SPEC   run your own task list against a repository on disk
+    foreman github --repo owner/name --worker SPEC      issues labelled "foreman" in, pull requests out (dry run
+                                                        unless --open-prs; token from GITHUB_TOKEN)
     foreman verify --db FILE --run ID [--key K] [--anchor H] [--replay]
     foreman serve [--port 8000]                         API and dashboard
 """
@@ -68,6 +70,26 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0 if view["totals"]["accepted"] == len(tasks) else 2
 
 
+def cmd_github(args: argparse.Namespace) -> int:
+    from .github import GitHub
+    from .pipeline import run_repository
+    llm = {"base_url": args.base_url, "api_key": os.environ.get("FOREMAN_API_KEY"), "self_test": args.self_test}
+    result = run_repository(
+        GitHub(os.environ.get("GITHUB_TOKEN")), args.repo, make_workers(args.worker, llm=llm),
+        EvidenceGate(test_timeout=args.test_timeout), EventLog(args.db), label=args.label or None,
+        dry_run=not args.open_prs, config=Config(concurrency=args.concurrency),
+        receipt_key=os.environ.get("FOREMAN_KEY"))
+    for u in result.unplannable:
+        print(f"issue #{u.issue} needs a human: {u.reason}")
+    if result.run_id is None:
+        print("no plannable issues")
+        return 0
+    print_run(result.view)
+    for pr in result.pull_requests:
+        print(f"{pr['task_id']}: " + (pr.get("url") or pr.get("error") or "dry run, pull request not opened"))
+    return 0
+
+
 def cmd_verify(args: argparse.Namespace) -> int:
     log = EventLog(args.db)
     ok_events, msg_events = log.verify_chain(args.run)
@@ -113,6 +135,18 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--test-timeout", type=float, default=120.0)
     r.add_argument("--db", default="foreman.db")
     r.set_defaults(fn=cmd_run)
+
+    g = sub.add_parser("github", help="open issues of a GitHub repository in, pull requests out")
+    g.add_argument("--repo", required=True, help="owner/name")
+    g.add_argument("--worker", nargs="+", required=True, help="llm:<model> (one or more)")
+    g.add_argument("--label", default="foreman", help="only issues with this label ('' = all open issues)")
+    g.add_argument("--open-prs", action="store_true", help="really open pull requests (default: dry run)")
+    g.add_argument("--base-url", default="http://localhost:11434/v1")
+    g.add_argument("--self-test", action="store_true")
+    g.add_argument("--concurrency", type=int, default=2)
+    g.add_argument("--test-timeout", type=float, default=120.0)
+    g.add_argument("--db", default="foreman.db")
+    g.set_defaults(fn=cmd_github)
 
     v = sub.add_parser("verify", help="check a run's event chain and receipts")
     v.add_argument("--db", required=True)

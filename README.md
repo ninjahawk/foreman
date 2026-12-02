@@ -76,6 +76,8 @@ repository mount, dropped capabilities and pid/memory caps (`Dockerfile.sandbox`
   and the previous receipt's hash. `foreman verify` checks the chain, the signatures (key kept outside the
   database, `FOREMAN_KEY`), a head hash published elsewhere, and with `--replay` re-runs the gate from the stored
   base and patch and compares digests.
+- `foreman/planner.py`, `foreman/github.py`, `foreman/pipeline.py`: issues to tasks (rule-based, no model),
+  repository contents and pull requests over the REST API, and the path that joins them.
 - `foreman/workers/llm.py`: the model answers with one JSON object of search-and-replace edits. The reply is
   validated; an invalid reply or an edit that does not apply gets one repair round with the exact error.
 - `foreman/api.py`, `foreman/web/`: FastAPI, server-sent events, one static page.
@@ -89,7 +91,7 @@ six stalled workers stop within one second of it.
 git clone https://github.com/ninjahawk/foreman && cd foreman
 python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-python -m pytest                                    # 72 tests, about a minute
+python -m pytest                                    # 82 tests, about a minute
 python -m bench                                     # checks the 30 evaluation tasks: 0 problems
 foreman demo                                        # 12 tasks, 8 scripted workers, most of them faulty
 foreman serve                                       # dashboard on http://127.0.0.1:8000
@@ -101,6 +103,20 @@ failure path can be shown and tested without a model in the loop. To run a model
 ```
 foreman run --repo path/to/repo --tasks tasks.json --worker llm:<model> --base-url http://localhost:11434/v1
 ```
+
+Or straight from GitHub:
+
+```
+GITHUB_TOKEN=... foreman github --repo owner/name --worker llm:<model>            # dry run: prints the pull requests
+GITHUB_TOKEN=... foreman github --repo owner/name --worker llm:<model> --open-prs
+```
+
+It reads the open issues labelled `foreman`. An issue says what may be touched and what must pass in two lines
+of its body (`Scope: src/parser.py` and `Tests: tests/test_parser.py::test_empty`); the planner does not guess.
+An issue without a scope is not run, because a task without a scope would let a worker edit anything; it is
+listed for a human instead. Each accepted patch becomes one pull request whose body is the evidence receipt and
+the receipt chain head, which puts the head somewhere outside Foreman's own database. This path is covered by
+tests against a recorded API (`tests/test_github.py`); it has not been run against a live repository yet.
 
 `tasks.json` is a list of `{id, title, body, scope, target_tests}`. Any OpenAI-compatible endpoint works; the
 key is read from `FOREMAN_API_KEY`. In the dashboard a visitor can add a model worker with their own key for a
