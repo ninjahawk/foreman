@@ -113,6 +113,9 @@ class Server:
                     self.live.pop(run_id, None)
 
         threading.Thread(target=work, daemon=True, name=f"run-{run_id}").start()
+        deadline = time.monotonic() + 5
+        while not self.log.read(run_id) and time.monotonic() < deadline:
+            time.sleep(0.01)  # return only once the run is visible to readers
         return run_id
 
     def view(self, run_id: str) -> dict[str, Any]:
