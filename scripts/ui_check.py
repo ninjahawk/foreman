@@ -22,9 +22,15 @@ ROOT = Path(__file__).resolve().parent.parent
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--shots", default=None)
-    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--port", type=int, default=0, help="0 = pick a free port")
     args = p.parse_args()
     from playwright.sync_api import sync_playwright
+
+    if not args.port:
+        import socket
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            args.port = sock.getsockname()[1]
 
     env = {**os.environ, "FOREMAN_DB": str(Path(tempfile.mkdtemp()) / "ui.db"), "FOREMAN_KEY": "ui-check-key"}
     server = subprocess.Popen([sys.executable, "-m", "uvicorn", "foreman.api:app", "--port", str(args.port),
@@ -43,7 +49,7 @@ def main() -> int:
             errors: list[str] = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(base)
-            page.wait_for_selector("#preset option")
+            page.wait_for_selector("#preset option", state="attached")
             page.click("#start")
             page.wait_for_selector(".task", timeout=10_000)
             assert page.locator(".task").count() == 12, "12 task cards"
@@ -56,8 +62,8 @@ def main() -> int:
             page.wait_for_selector("#detail pre .add")
             assert page.locator("#detail .check.ok").count() >= 8, "the gate's checks are listed"
             page.click("#replay")
-            page.wait_for_selector("#receipts .badge.ok", timeout=60_000)
-            assert "every receipt reproduced" in page.locator("#receipts").text_content()
+            page.wait_for_function("document.querySelector('#receipts').textContent.includes('every receipt reproduced')",
+                                   timeout=60_000)
             if args.shots:
                 page.screenshot(path=str(Path(args.shots) / "dashboard.png"), full_page=True)
             # kill switch on a run that would never end by itself

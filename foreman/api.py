@@ -48,7 +48,7 @@ class StartRun(BaseModel):
     gate: str = Field(default="evidence", pattern="^(evidence|trusting)$")
     concurrency: int = Field(default=4, ge=1, le=6)
     retry_with: str = Field(default="rotate", pattern="^(same|rotate)$")
-    max_attempts: int = Field(default=2, ge=1, le=4)
+    max_attempts: int = Field(default=3, ge=1, le=4)
     run_max_tokens: int = Field(default=400_000, ge=1_000, le=2_000_000)
     llm: LLMOptions | None = None
 

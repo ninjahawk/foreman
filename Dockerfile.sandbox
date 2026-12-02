@@ -1,0 +1,5 @@
+# Image for the gate's Docker runner: Python and pytest, nothing else. Build: docker build -f Dockerfile.sandbox -t foreman-sandbox .
+FROM python:3.11-slim
+RUN pip install --no-cache-dir pytest && useradd -m runner
+USER runner
+WORKDIR /repo

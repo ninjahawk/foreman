@@ -39,7 +39,7 @@ class Config:
     rate_limit_retries: int = 4         # backoff rounds before a rate-limited attempt counts as failed
     backoff_base: float = 0.5           # seconds; doubled each round, with jitter, capped by backoff_cap
     backoff_cap: float = 20.0
-    quarantine_after: int = 3           # false claims before a worker gets no more tasks (0 = never)
+    quarantine_after: int = 3           # false claims or crashes before a worker gets no more tasks (0 = never)
     retry_with: str = "same"            # same | rotate: who gets the retry
     run_max_tokens: int = 2_000_000
     run_max_seconds: float = 3600.0
@@ -64,7 +64,7 @@ class Orchestrator:
         self.receipt_key = receipt_key
         self.kill = KillSwitch()
         self._lock = threading.Lock()
-        self._false_claims: dict[str, int] = {}
+        self._strikes: dict[str, int] = {}
         self._quarantined: set[str] = set()
         self._receipt_head = GENESIS
         self._next_worker = 0
@@ -195,6 +195,8 @@ class Orchestrator:
                     continue  # loop top records the kill
                 self.log.append(run_id, "task.attempt_failed", task.id, attempt=attempt, worker=worker.name,
                                 reason=failed.reason.value, detail=failed.detail[:300])
+                if failed.reason is Reason.WORKER_CRASH:
+                    self._strike(run_id, worker, "crash")
                 last_reasons = [failed.reason.value]
                 feedback = None
                 if ledger.can_attempt() and not self.kill.tripped:
@@ -228,7 +230,7 @@ class Orchestrator:
             self.log.append(run_id, "task.rejected", task.id, attempt=attempt, worker=worker.name,
                             reasons=last_reasons, false_claims=list(report.false_claims))
             if claim.done:  # the worker said done and the gate disagreed: that is a false completion
-                self._record_false_claim(run_id, worker)
+                self._strike(run_id, worker, "false_claim")
             feedback = report.feedback()
             if ledger.can_attempt():
                 self.log.append(run_id, "task.retrying", task.id, after=last_reasons)
@@ -295,13 +297,14 @@ class Orchestrator:
         else:
             self.log.append(run_id, "task.escalated", task.id, reason="budget_exceeded", detail=str(exc))
 
-    def _record_false_claim(self, run_id: str, worker: Worker) -> None:
+    def _strike(self, run_id: str, worker: Worker, kind: str) -> None:
+        """Count a false completion or a crash against a worker; bench it at the limit."""
         with self._lock:
-            n = self._false_claims.get(worker.name, 0) + 1
-            self._false_claims[worker.name] = n
+            n = self._strikes.get(worker.name, 0) + 1
+            self._strikes[worker.name] = n
             limit = self.config.quarantine_after
             newly = bool(limit) and n >= limit and worker.name not in self._quarantined
             if newly:
                 self._quarantined.add(worker.name)
         if newly:
-            self.log.append(run_id, "worker.quarantined", worker=worker.name, false_claims=n)
+            self.log.append(run_id, "worker.quarantined", worker=worker.name, strikes=n, last=kind)
