@@ -91,7 +91,7 @@ python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\act
 pip install -e ".[dev]"
 python -m pytest                                    # 72 tests, about a minute
 python -m bench                                     # checks the 30 evaluation tasks: 0 problems
-foreman demo                                        # 12 tasks, 8 scripted workers, 5 of them faulty
+foreman demo                                        # 12 tasks, 8 scripted workers, most of them faulty
 foreman serve                                       # dashboard on http://127.0.0.1:8000
 ```
 
