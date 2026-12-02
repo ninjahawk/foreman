@@ -139,7 +139,12 @@ runs the same workers under two orchestrators, the baseline that accepts a worke
 writes `eval/results/<name>.json` and `.md`: tasks accepted, accepted and correct, accepted but wrong, false
 "done" claims caught, tokens per correct task, with bootstrap 95% intervals over tasks.
 
-**Results with a model worker: not run yet.** No number is quoted here until the script has produced it.
+**Results so far: one smoke run, too small to conclude from.** A 1.7B model (qwen3 1.7b, CPU only), 6 tasks,
+1 seed (`eval/results/smoke-qwen3-1.7b-cpu.*`): the baseline accepted 5 of 6 tasks and all 5 patches were wrong
+by the held-out tests; Foreman accepted none of them and caught 9 false "done" claims. The model fixed none of
+the 6 bugs, so this run shows the gate refusing wrong work from a real model and says nothing yet about how
+much correct work gets through. The full run (30 tasks, 3 seeds, a larger model) is not done. No number is
+quoted here until the script has produced it.
 
 ## Limits
 
