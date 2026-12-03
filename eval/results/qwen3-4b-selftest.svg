@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="268" viewBox="0 0 760 268" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="760" height="268" fill="#ffffff"/>
+<text x="20" y="30" font-size="17" font-weight="600" fill="#1f2328">What each orchestrator accepted</text>
+<text x="20" y="50" font-size="12" fill="#656d76">30 tasks x 1 seed(s), workers: llm:foreman-cpu-4b. Correct = passes the held-out tests.</text>
+<text x="20" y="95" font-size="13" fill="#1f2328">Accepts the worker's word</text>
+<rect x="210" y="76" width="520" height="30" fill="#d0d7de"/>
+<rect x="210" y="76" width="329.3" height="30" fill="#2da44e"/>
+<rect x="539.3" y="76" width="0.0" height="30" fill="#cf222e"/>
+<text x="210" y="122" font-size="12" fill="#656d76">accepted and correct 19 · accepted but wrong 0 · not accepted 11 (of 30)</text>
+<text x="20" y="159" font-size="13" fill="#1f2328">Foreman (evidence gate)</text>
+<rect x="210" y="140" width="520" height="30" fill="#d0d7de"/>
+<rect x="210" y="140" width="294.7" height="30" fill="#2da44e"/>
+<rect x="504.7" y="140" width="0.0" height="30" fill="#cf222e"/>
+<text x="210" y="186" font-size="12" fill="#656d76">accepted and correct 17 · accepted but wrong 0 · not accepted 13 (of 30)</text>
+<rect x="20" y="215" width="12" height="12" fill="#2da44e"/>
+<text x="38" y="226" font-size="12" fill="#1f2328">accepted and correct</text>
+<rect x="210" y="215" width="12" height="12" fill="#cf222e"/>
+<text x="228" y="226" font-size="12" fill="#1f2328">accepted but wrong</text>
+<rect x="400" y="215" width="12" height="12" fill="#d0d7de"/>
+<text x="418" y="226" font-size="12" fill="#1f2328">not accepted (retried, then sent to a human)</text>
+</svg>

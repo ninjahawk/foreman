@@ -125,6 +125,8 @@ def results_slide(label: str, model: str = "") -> tuple[str, list[str]]:
         f"{f['false_done_caught']} false \"done\" claims caught.",
         f"The price: {f['accepted_correct']} correct patches delivered against {t['accepted_correct']}, "
         f"and {f['escalated']} task runs sent to a human against {t['escalated']}.",
+        "With a worker that runs the tests itself before claiming, the baseline accepted nothing wrong either "
+        "(README). The gate is for workers you cannot take at their word.",
     ]
     return slide(body), caps
 

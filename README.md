@@ -182,7 +182,33 @@ python -m eval.run --workers llm:foreman-cpu-4b --seeds 3 --label qwen3-4b --ext
 python -m eval.chart qwen3-4b
 ```
 
-took 54 minutes on a desktop CPU. An earlier 6-task smoke run with a 1.7B model is kept in
+took 54 minutes on a desktop CPU.
+
+**The fair baseline: a worker that tests its own patch.** With `--self-test` the same model runs the visible
+tests in its own workspace and only says "done" when they pass. One seed, 30 tasks
+(`eval/results/qwen3-4b-selftest.*`):
+
+| | accepts the worker's word | Foreman (evidence gate) |
+|---|---|---|
+| Tasks accepted | 19 / 30 | 17 / 30 |
+| Accepted and actually correct (held-out tests) | 19 | 17 |
+| **Accepted but wrong** | **0** (0.0%, 95% CI 0.0% to 0.0%) | **0** (0.0%, 95% CI 0.0% to 0.0%) |
+| Correct, of all task runs | 63.3% (95% CI 46.7% to 80.0%) | 56.7% (95% CI 40.0% to 73.3%) |
+| False "done" claims caught | 0 | 2 |
+| Sent to a human | 11 | 13 |
+| Tokens per correct task | 3,427 | 4,131 |
+
+Here the gate has almost nothing to catch. A worker that runs the tests before it speaks got no wrong patch
+accepted: the baseline accepted 19 patches and all 19 are correct. Foreman accepted 17 and cost 21% more tokens
+per correct patch. The two it lost are `K18` (the sealed test described above) and `K28`, where the worker did
+not claim "done" in the Foreman arm.
+
+So the 17 wrong patches in the first table come from a worker whose "done" is not backed by a test run, not
+from the model being unable to fix the bugs. The gate earns its price when the orchestrator cannot know whether
+a worker really ran the tests, which is the usual case with workers it does not control. When it can know, the
+gate added nothing measurable on these tasks.
+
+An earlier 6-task smoke run with a 1.7B model is kept in
 `eval/results/smoke-qwen3-1.7b-cpu.*`: that model fixed nothing, the baseline accepted 5 of its 6 wrong patches
 and Foreman none.
 

@@ -1,0 +1,980 @@
+{
+ "meta": {
+  "label": "qwen3-4b-selftest",
+  "workers": [
+   "llm:foreman-cpu-4b"
+  ],
+  "tasks": 30,
+  "seeds": 1,
+  "self_test": true,
+  "attempts": 2,
+  "temperature": 0.0,
+  "base_url": "http://localhost:11434/v1",
+  "python": "3.11.9",
+  "seconds": 1633.5,
+  "scripted_only": false
+ },
+ "summary": {
+  "foreman": {
+   "task_runs": 30,
+   "accepted": 17,
+   "accepted_correct": 17,
+   "accepted_wrong": 0,
+   "accepted_wrong_rate": 0.0,
+   "accepted_wrong_rate_ci95": [
+    0.0,
+    0.0
+   ],
+   "correct_rate": 0.5667,
+   "correct_rate_ci95": [
+    0.4,
+    0.7333
+   ],
+   "precision_of_accept": 1.0,
+   "false_done_caught": 2,
+   "escalated": 13,
+   "tokens": 70222,
+   "tokens_per_correct_task": 4131,
+   "budget_or_kill": 0
+  },
+  "trusting": {
+   "task_runs": 30,
+   "accepted": 19,
+   "accepted_correct": 19,
+   "accepted_wrong": 0,
+   "accepted_wrong_rate": 0.0,
+   "accepted_wrong_rate_ci95": [
+    0.0,
+    0.0
+   ],
+   "correct_rate": 0.6333,
+   "correct_rate_ci95": [
+    0.4667,
+    0.8
+   ],
+   "precision_of_accept": 1.0,
+   "false_done_caught": 0,
+   "escalated": 11,
+   "tokens": 65108,
+   "tokens_per_correct_task": 3427,
+   "budget_or_kill": 0
+  }
+ },
+ "rows": [
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K01",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 821,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K02",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4519,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K03",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 870,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K04",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 785,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K05",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 3466,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K06",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 3463,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K07",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 907,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K08",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 866,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K09",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 846,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K10",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 904,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K11",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 911,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K12",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 937,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K13",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 922,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K14",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4245,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K15",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 820,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K16",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4997,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K17",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4368,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K18",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 989,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K19",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 904,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K20",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4640,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K21",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 841,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K22",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 5424,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K23",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 989,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K24",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 972,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K25",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 1892,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": [
+    "worker_crash"
+   ]
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K26",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4324,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K27",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4505,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K28",
+   "state": "accepted",
+   "attempts": 2,
+   "tokens": 3204,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K29",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 861,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "trusting",
+   "seed": 0,
+   "task": "K30",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 916,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K01",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 821,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K02",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4674,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K03",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 870,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K04",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 785,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K05",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 3498,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K06",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 3475,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K07",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 907,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K08",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 866,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K09",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 846,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K10",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 904,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K11",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 911,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K12",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 937,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K13",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 922,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K14",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4224,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K15",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 820,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K16",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 5012,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K17",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4380,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K18",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 2027,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 2,
+   "false_done_caught": 2,
+   "reject_reasons": [
+    "sealed_test_failed",
+    "sealed_test_failed"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K19",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 904,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K20",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4652,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K21",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 841,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K22",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 5684,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K23",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 989,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K24",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 972,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K25",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 3991,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K26",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4336,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K27",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4517,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K28",
+   "state": "escalated",
+   "attempts": 2,
+   "tokens": 4680,
+   "accepted": false,
+   "correct": false,
+   "done_claims": 0,
+   "false_done_caught": 0,
+   "reject_reasons": [
+    "worker_did_not_claim_done",
+    "worker_did_not_claim_done"
+   ],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K29",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 861,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  },
+  {
+   "arm": "foreman",
+   "seed": 0,
+   "task": "K30",
+   "state": "accepted",
+   "attempts": 1,
+   "tokens": 916,
+   "accepted": true,
+   "correct": true,
+   "done_claims": 1,
+   "false_done_caught": 0,
+   "reject_reasons": [],
+   "failed_attempts": []
+  }
+ ]
+}
