@@ -10,6 +10,13 @@ receipt that anyone can re-check later.
 
 ![dashboard](docs/dashboard.png)
 
+**Live, read-only: https://ninjahawk.github.io/foreman/** . Five recorded runs of this server, one of them stopped
+with the kill switch. The page does not ask you to believe the recording: your browser recomputes every SHA-256 of
+the event log and of the receipt chain and builds the run view from the events it checked. "Tamper with one stored
+event" changes one field and shows the chain breaking. What a static page cannot do is run code, so "Start run"
+plays the matching recording and "Replay gate" shows the server's answer from export time. For new runs, model
+workers and the kill switch, run the server (below, or `docker build -t foreman . && docker run -p 7860:7860 foreman`).
+
 ## Why
 
 When several coding agents work at once, the expensive failure is not a crash. It is a worker that reports
@@ -96,6 +103,9 @@ python -m bench                                     # checks the 30 evaluation t
 foreman demo                                        # 12 tasks, 8 scripted workers, most of them faulty
 foreman serve                                       # dashboard on http://127.0.0.1:8000
 ```
+
+The read-only site is made by `python scripts/export_site.py --out site` (it starts the API in-process, records
+the runs and writes three static files) and checked in a headless browser by `python scripts/site_check.py --dir site`.
 
 `foreman demo` uses scripted workers: deterministic fault injectors, not models. They exist so that every
 failure path can be shown and tested without a model in the loop. To run a model:
