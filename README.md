@@ -139,12 +139,48 @@ runs the same workers under two orchestrators, the baseline that accepts a worke
 writes `eval/results/<name>.json` and `.md`: tasks accepted, accepted and correct, accepted but wrong, false
 "done" claims caught, tokens per correct task, with bootstrap 95% intervals over tasks.
 
-**Results so far: one smoke run, too small to conclude from.** A 1.7B qwen3 variant (`huihui_ai/qwen3-abliterated:1.7b`, CPU only), 6 tasks,
-1 seed (`eval/results/smoke-qwen3-1.7b-cpu.*`): the baseline accepted 5 of 6 tasks and all 5 patches were wrong
-by the held-out tests; Foreman accepted none of them and caught 9 false "done" claims. The model fixed none of
-the 6 bugs, so this run shows the gate refusing wrong work from a real model and says nothing yet about how
-much correct work gets through. The full run (30 tasks, 3 seeds, a larger model) is not done. No number is
-quoted here until the script has produced it.
+### Result
+
+Worker: `qwen3:4b` (4.0B parameters, Q4_K_M) served by Ollama on a CPU, no GPU, thinking switched off, temperature 0.
+30 tasks, 3 seeds, 90 task runs per arm, at most 2 attempts per task. The label `foreman-cpu-4b` in the result
+files is a local Ollama alias of that model with `num_gpu 0` and `num_ctx 6144`.
+
+![accepted patches by arm](eval/results/qwen3-4b.svg)
+
+| | accepts the worker's word | Foreman (evidence gate) |
+|---|---|---|
+| Tasks accepted | 70 / 90 | 48 / 90 |
+| Accepted and actually correct (held-out tests) | 53 | 48 |
+| **Accepted but wrong** | **17** (18.9%, 95% CI 6.7% to 33.3%) | **0** (0.0%, 95% CI 0.0% to 0.0%) |
+| Correct, of all task runs | 58.9% (95% CI 42.2% to 75.6%) | 53.3% (95% CI 36.7% to 70.0%) |
+| False "done" claims caught | 0 | 35 |
+| Sent to a human | 20 | 42 |
+| Tokens per correct task | 2,480 | 3,314 |
+
+What this says:
+
+- The baseline merged 17 wrong patches in 90 task runs: the worker reported each of them as done.
+  Foreman accepted 48 patches and all 48 pass the held-out tests. It caught 35 false "done" claims.
+- The gate has a price. Foreman delivered 48 correct patches where the baseline delivered 53, and it sent 42 task
+  runs to a human where the baseline sent 20. The 5 lost patches are two tasks. In `K18` (3 runs) the patch skips
+  blank lines after the header but not before it; a sealed test covers that case and the held-out test does not,
+  so the held-out tests count the patch as correct and the gate refused it. In `K19` (2 runs) the worker's second
+  attempt was right, but the worker itself reported "not done", and Foreman does not accept a patch its author
+  does not stand behind.
+- Tokens per correct patch are 34% higher under Foreman (3,314 against 2,480), because a rejected patch gets one
+  more attempt.
+- The intervals are bootstrap intervals over the 30 tasks. The three seeds gave almost the same patches
+  (temperature 0), so this is closer to one pass over 30 tasks than to three independent ones. One small model,
+  one synthetic library: a larger model should make fewer false claims, and the gap should shrink.
+
+```
+python -m eval.run --workers llm:foreman-cpu-4b --seeds 3 --label qwen3-4b --extra '{"reasoning_effort": "none"}'
+python -m eval.chart qwen3-4b
+```
+
+took 54 minutes on a desktop CPU. An earlier 6-task smoke run with a 1.7B model is kept in
+`eval/results/smoke-qwen3-1.7b-cpu.*`: that model fixed nothing, the baseline accepted 5 of its 6 wrong patches
+and Foreman none.
 
 ## Limits
 
