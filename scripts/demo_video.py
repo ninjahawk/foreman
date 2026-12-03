@@ -97,16 +97,17 @@ ARCH = slide("""
 """)
 
 
-def results_slide(label: str) -> tuple[str, list[str]]:
+def results_slide(label: str, model: str = "") -> tuple[str, list[str]]:
     data = json.loads((ROOT / "eval" / "results" / f"{label}.json").read_text(encoding="utf-8"))
     meta, s = data["meta"], data["summary"]
     svg_path = ROOT / "eval" / "results" / f"{label}.svg"
     svg = svg_path.read_text(encoding="utf-8") if svg_path.exists() else ""
     t, f = s["trusting"], s["foreman"]
-    workers = html.escape(" ".join(meta["workers"]))
+    workers = html.escape(model or " ".join(meta["workers"]))
+    seeds = f"{meta['seeds']} seed" + ("" if meta["seeds"] == 1 else "s")
     body = f"""
 <h1 style="font-size:40px">Evaluation: same workers, two orchestrators</h1>
-<p class="dim" style="font-size:21px">{meta['tasks']} seeded bugs x {meta['seeds']} seed(s) · workers: {workers} ·
+<p class="dim" style="font-size:21px">{meta['tasks']} seeded bugs x {seeds} · worker: {workers} ·
  correct = passes held-out tests that neither the worker nor the gate sees · eval/results/{html.escape(label)}.json</p>
 <div class="card">{svg}</div>
 <table>
@@ -117,11 +118,13 @@ def results_slide(label: str) -> tuple[str, list[str]]:
 <tr><td>false "done" claims caught</td><td>{t['false_done_caught']}</td><td>{f['false_done_caught']}</td></tr>
 </table>"""
     caps = [
-        f"Evaluation: {meta['tasks']} seeded bugs, {meta['seeds']} seed(s), a real model as the worker. "
+        f"Evaluation: {meta['tasks']} seeded bugs, {seeds}, {model or 'a real model'} as the worker. "
         "Ground truth is a held-out test per bug.",
         f"The orchestrator that trusts its worker accepted {t['accepted']} patches; {t['accepted_wrong']} were wrong.",
         f"Foreman, same model and tasks: accepted {f['accepted']}, {f['accepted_wrong']} wrong, "
-        f"{f['accepted_correct']} correct, {f['false_done_caught']} false \"done\" claims caught.",
+        f"{f['false_done_caught']} false \"done\" claims caught.",
+        f"The price: {f['accepted_correct']} correct patches delivered against {t['accepted_correct']}, "
+        f"and {f['escalated']} task runs sent to a human against {t['escalated']}.",
     ]
     return slide(body), caps
 
@@ -156,7 +159,7 @@ class Recorder:
         self.lines.append(f"{int(stamp // 60)}:{stamp % 60:04.1f}  [screen] {text}")
 
 
-def record(base: str, label: str, video_dir: Path) -> list[str]:
+def record(base: str, label: str, video_dir: Path, model: str = "") -> list[str]:
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as pw:
@@ -230,7 +233,7 @@ def record(base: str, label: str, video_dir: Path) -> list[str]:
         page.wait_for_function("document.querySelector('#runnote').textContent.includes('killed')", timeout=10_000)
         r.cap("All six stopped. The suite tests that this takes under one second.", 6)
 
-        body, caps = results_slide(label)
+        body, caps = results_slide(label, model)
         page.set_content(body)
         r.note(f"results slide from eval/results/{label}.json")
         for text in caps:
@@ -238,7 +241,7 @@ def record(base: str, label: str, video_dir: Path) -> list[str]:
 
         page.set_content(CLOSE)
         r.note("closing slide: commands and limits")
-        r.cap("It also reads GitHub issues and opens one pull request per accepted patch, with the receipt in the body.", 6)
+        r.cap("It can read GitHub issues and open a pull request per accepted patch. That path is tested against a recorded API only.", 6)
         r.cap("Code, tests, the 30 tasks and the evaluation script are in the repository. Limits are in the README.", 6)
         total = time.monotonic() - r.t0
         r.lines.append(f"{int(total // 60)}:{total % 60:04.1f}  [end]")
@@ -250,6 +253,7 @@ def record(base: str, label: str, video_dir: Path) -> list[str]:
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--label", required=True, help="evaluation label under eval/results/")
+    p.add_argument("--model", default="", help="model name to show instead of the worker label")
     p.add_argument("--out", default=str(ROOT / "docs" / "foreman-demo.mp4"))
     args = p.parse_args()
     if not shutil.which("ffmpeg"):
@@ -270,7 +274,7 @@ def main() -> int:
                 break
             except OSError:
                 time.sleep(0.1)
-        lines = record(base, args.label, tmp)
+        lines = record(base, args.label, tmp, args.model)
     finally:
         server.terminate()
     webm = next(tmp.glob("*.webm"))

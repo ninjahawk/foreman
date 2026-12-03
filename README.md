@@ -118,7 +118,11 @@ listed for a human instead. Each accepted patch becomes one pull request whose b
 the receipt chain head, which puts the head somewhere outside Foreman's own database. This path is covered by
 tests against a recorded API (`tests/test_github.py`); it has not been run against a live repository yet.
 
-`tasks.json` is a list of `{id, title, body, scope, target_tests}`. Any OpenAI-compatible endpoint works; the
+`tasks.json` is a list of `{id, title, body, scope, target_tests}`, with an optional `sealed_tests` map (path to
+file content). Sealed tests are written by whoever files the task, the same person who would review the fix: a
+second case for the same bug that the worker is never shown. They are optional. Without them checks 1 to 7 and 9
+still run, and a patch that special-cases the visible test can get through; the GitHub issue path does not
+carry sealed tests yet. Any OpenAI-compatible endpoint works; the
 key is read from `FOREMAN_API_KEY`. In the dashboard a visitor can add a model worker with their own key for a
 known provider; the key is used for that run and is never written to the log.
 
